@@ -5,7 +5,10 @@ import (
 	"io"
 )
 
-// ChunkOptions represents configuration options for text chunking
+// ChunkOptions represents configuration options for text chunking.
+//
+// OverlapSize has to be smaller than ChunkSize, or the chunker could never move
+// forward. The simple strategy lowers a larger overlap to half of ChunkSize.
 type ChunkOptions struct {
 	ChunkSize    int               `json:"chunk_size"`
 	OverlapSize  int               `json:"overlap_size"`
