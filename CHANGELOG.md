@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Indexed files are exposed to native MCP clients as tools and resources over stdio and HTTP; the daemon owns the index so MCP clients share current search results ([#27](https://github.com/neul-labs/stratafs/pull/27)).
 
 ### Fixed
+- Remote source filters support `**` and match paths relative to the source root, so the default `.git/**` and `node_modules/**` excludes work ([#65](https://github.com/neul-labs/stratafs/issues/65)).
 - The server listens on the configured API and MCP ports ([#13](https://github.com/neul-labs/stratafs/pull/13)).
 - Queue worker startup, and an ambiguous column error in hybrid search ([#2](https://github.com/neul-labs/stratafs/pull/2)).
 
