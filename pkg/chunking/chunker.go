@@ -3,6 +3,7 @@ package chunking
 import (
 	"fmt"
 	"io"
+	"sort"
 )
 
 // ChunkOptions represents configuration options for text chunking.
@@ -87,6 +88,7 @@ func (f *ChunkerFactory) AvailableStrategies() []string {
 	for name := range f.chunkers {
 		strategies = append(strategies, name)
 	}
+	sort.Strings(strategies)
 	return strategies
 }
 
