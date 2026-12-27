@@ -1,6 +1,7 @@
 package chunking
 
 import (
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -57,6 +58,33 @@ func TestSimpleChunkerOverlapSize(t *testing.T) {
 				if offsets[i] != want {
 					t.Fatalf("expected offsets %v, got %v", tt.wantOffsets, offsets)
 				}
+			}
+		})
+	}
+}
+
+func TestSimpleChunkerDefaultsChunkSize(t *testing.T) {
+	for _, chunkSize := range []int{0, -1} {
+		t.Run(strconv.Itoa(chunkSize), func(t *testing.T) {
+			chunkCh, _ := (&SimpleChunker{}).ChunkStream(strings.NewReader("abc"), ChunkOptions{ChunkSize: chunkSize})
+			timeout := time.After(5 * time.Second)
+
+			var chunks []Chunk
+			for open := true; open; {
+				select {
+				case chunk, ok := <-chunkCh:
+					if open = ok; !ok {
+						break
+					}
+					if chunks = append(chunks, chunk); len(chunks) > 1 {
+						t.Fatalf("expected one chunk, got %v", chunks)
+					}
+				case <-timeout:
+					t.Fatal("chunker did not finish")
+				}
+			}
+			if len(chunks) != 1 || chunks[0].Content != "abc" || chunks[0].Offset != 0 {
+				t.Fatalf("expected one chunk \"abc\" at 0, got %v", chunks)
 			}
 		})
 	}

@@ -31,6 +31,10 @@ func (c *SimpleChunker) ChunkStream(reader io.Reader, options ChunkOptions) (<-c
 	chunkCh := make(chan Chunk, 10)
 	errCh := make(chan error, 1)
 
+	if options.ChunkSize <= 0 {
+		options.ChunkSize = c.DefaultOptions().ChunkSize
+	}
+
 	go func() {
 		defer close(chunkCh)
 		defer close(errCh)
